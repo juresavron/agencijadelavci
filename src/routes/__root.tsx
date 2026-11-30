@@ -3,6 +3,7 @@ import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, HeadContent, notFound, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
 import { resolveCurrentRequest, type TenantRequestContext } from "@/tenants/current";
 import { PublicNotFound } from "@/components/public-not-found";
+import { WhatsAppPlaceholder } from "@/components/whatsapp-placeholder";
 import "@/styles/globals.css";
 import "@/styles/public-polish.css";
 
@@ -33,8 +34,9 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-  return <QueryClientProvider client={queryClient}><Outlet /></QueryClientProvider>;
+  const { queryClient, market } = Route.useRouteContext();
+  const admin = useRouterState({ select: (state) => state.location.pathname.startsWith("/admin") });
+  return <QueryClientProvider client={queryClient}><Outlet />{!admin && market && <WhatsAppPlaceholder market={market} />}</QueryClientProvider>;
 }
 
 function NotFoundPage() {
