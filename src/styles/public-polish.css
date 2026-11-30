@@ -25,7 +25,7 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
 .public-theme .section-heading h2 { max-width: 20ch; font-size: clamp(32px,3.3vw,44px); line-height: 1.15; letter-spacing: -.035em; }
 .public-theme .editorial-heading { display: grid; grid-template-columns: 1.15fr 1fr; align-items: end; gap: 56px; max-width: none; text-align: left; }
 .public-theme .editorial-heading > p { max-width: 460px; margin: 0 0 3px; color: var(--muted); font-size: 16px; line-height: 1.75; }
-.public-theme .button { min-height: 52px; padding: 14px 22px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+.public-theme .button { min-height: 52px; min-width: 192px; max-width: 100%; padding: 14px 22px; border-radius: 999px; font-size: 14px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
 .public-theme .text-link { font-size: 14px; font-weight: 500; }
 
 /* Floating navigation, with sufficient room for all three languages. */
@@ -50,8 +50,8 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
 .public-theme .hero h1 { max-width: 19ch; margin-bottom: 24px; font-size: clamp(46px,4.9vw,68px); line-height: 1.08; letter-spacing: -.04em; font-weight: 560; }
 .public-theme .hero h1 > span { color: var(--lime); }
 .public-theme .hero-description { max-width: 560px; margin-bottom: 28px; color: #e6eee5; font-size: 17px; line-height: 1.75; text-wrap: pretty; }
-.public-theme .hero-actions { gap: 12px; }
-.public-theme .hero-primary { min-width: 184px; width: auto; background: #f5f9eb; border-color: #f5f9eb; color: var(--green-dark); }
+.public-theme .hero-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 580px; gap: 12px; }
+.public-theme .hero-primary { min-width: 0; width: auto; background: #f5f9eb; border-color: #f5f9eb; color: var(--green-dark); }
 .public-theme .hero-secondary { min-width: 0; width: auto; background: #ffffff08; border-color: #d4e3d0a8; color: white; }
 .public-theme .hero-secondary:hover,.public-theme .hero-secondary:focus-visible { background: #ffffff18; border-color: white; color: white; }
 .public-theme .hero-note { display: flex; align-items: flex-start; gap: 9px; margin: 22px 0 0; color: #dfebdb; font-size: 13px; line-height: 1.6; }
@@ -155,7 +155,7 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
 .public-theme .contact-copy { max-width: 700px; }
 .public-theme .contact-copy h2 { max-width: 20ch; font-size: 42px; margin-bottom: 16px; }
 .public-theme .contact-copy > p:not(.eyebrow) { max-width: 560px; margin-inline: 0; font-size: 16px; }
-.public-theme .contact-banner > .button { justify-self: end; min-width: 175px; }
+.public-theme .contact-banner > .button { justify-self: end; min-width: 192px; }
 
 /* Complete public-page styling, including the form and employer path. */
 .public-theme .audience-hero { gap: 64px; padding-block: 44px 64px; }
@@ -175,6 +175,7 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
 .public-theme .inquiry-card { max-width: 720px; padding: 32px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: 0 16px 40px #183e3005; }
 .public-theme .form-grid > label { font-size: 14px; font-weight: 450; }
 .public-theme .form-grid :is(input,select,textarea) { min-height: 52px; padding: 13px; border-color: #a0b29f; background: #fbfcf9; font-size: 16px; }
+.public-theme .form-grid :is(input,select) { line-height: 1.5; }
 .public-theme .form-grid textarea { min-height: 140px; }
 .public-theme .consent { font-size: 13px; }
 .public-theme .form-footnote { font-size: 13px; }
@@ -190,13 +191,13 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
 .public-theme .footer-location { color: #c9d9ca; font-size: 13px; }
 .public-theme .footer-grid h2 { margin: 6px 0 16px; color: #dce9d6; font-size: 12px; font-weight: 500; line-height: 1.6; letter-spacing: .08em; text-transform: uppercase; }
 .public-theme .footer-links { display: block; width: auto; }
-.public-theme .footer-links a { display: flex; justify-content: flex-start; min-height: 40px; font-size: 15px; color: #edf3e8; }
+.public-theme .footer-links a { display: flex; justify-content: flex-start; min-height: 44px; font-size: 15px; color: #edf3e8; }
 .public-theme .footer-links a:hover,.public-theme .footer-links a:focus-visible { color: white; }
 .public-theme .footer-support p { max-width: 270px; margin-bottom: 20px; color: #c9d9ca; font-size: 15px; }
-.public-theme .footer-support .button { min-height: 48px; font-size: 14px; background: #eaf1dd; color: var(--green-dark); }
-.public-theme .footer-bottom { gap: 16px 28px; padding-block: 24px 28px; border-color: #ffffff24; color: #c9d9ca; font-size: 13px; }
+.public-theme .footer-support .button { min-height: 52px; font-size: 14px; background: #eaf1dd; color: var(--green-dark); }
+.public-theme .footer-bottom { align-items: center; gap: 16px 28px; padding-block: 24px 28px; border-color: #ffffff24; color: #c9d9ca; font-size: 13px; }
 .public-theme .footer-utility { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.public-theme .footer-utility a { display: inline-flex; align-items: center; min-height: 24px; }
+.public-theme .footer-utility a { display: inline-flex; align-items: center; min-height: 44px; }
 .public-theme .footer-utility a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .public-theme .footer-bottom > p { font-size: 12px; }
 .public-theme .simple-footer :focus-visible { outline-color: var(--lime); box-shadow: none; }
@@ -286,7 +287,7 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
   .public-theme .hero-eyebrow { max-width: 30ch; margin-bottom: 22px; font-size: 11px; line-height: 1.7; }
   .public-theme .hero h1 { max-width: 20ch; font-size: clamp(36px,6.5vw,46px); line-height: 1.12; margin-bottom: 22px; letter-spacing: -.035em; }
   .public-theme .hero-description { max-width: 38ch; margin-bottom: 24px; font-size: 16px; line-height: 1.75; }
-  .public-theme .hero-actions { flex-direction: column; align-items: stretch; max-width: 400px; gap: 10px; }
+  .public-theme .hero-actions { grid-template-columns: 1fr; align-items: stretch; max-width: 400px; gap: 10px; }
   .public-theme .hero-primary,.public-theme .hero-secondary { align-self: stretch; justify-content: space-between; width: 100%; min-height: 52px; padding: 14px 18px; font-size: 14px; text-decoration: none; }
   .public-theme .hero-secondary,.public-theme .hero-secondary:hover,.public-theme .hero-secondary:focus-visible { border-color: #d4e3d0a8; background: #ffffff08; color: white; }
   .public-theme .hero-note { max-width: 32ch; margin-top: 20px; font-size: 12px; }
@@ -348,9 +349,10 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
   .public-theme .contact-section.shell { width: calc(100% - 40px); padding-block: 4px 0; }
   .public-theme .contact-banner { grid-template-columns: 1fr; gap: 26px; padding: 32px 24px; border-radius: 20px; }
   .public-theme .contact-copy h2 { max-width: 20ch; font-size: 34px; }
-  .public-theme .contact-banner > .button { width: 100%; justify-self: stretch; }
+  .public-theme .contact-banner > .button { width: 100%; max-width: 400px; min-width: 0; justify-self: start; }
   .public-theme .audience-hero { grid-template-columns: 1fr; gap: 30px; padding-block: 28px 40px; }
   .public-theme .audience-hero h1 { max-width: none; font-size: 36px; }
+  .public-theme .audience-hero-copy > .button,.public-theme .audience-contact > .button { width: 100%; max-width: 400px; min-width: 0; justify-content: space-between; text-align: left; }
   .public-theme .audience-intro { font-size: 16px; }
   .public-theme .audience-visual { height: 280px; }
   .public-theme .audience-body { grid-template-columns: 1fr; gap: 20px; padding-top: 0; }
@@ -370,8 +372,8 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
   .public-theme .footer-intro > p { max-width: 48ch; margin-block: 20px 16px; }
   .public-theme .footer-links a { font-size: 14px; }
   .public-theme .footer-support p { font-size: 14px; }
-  .public-theme .footer-support .button { justify-content: space-between; width: 100%; gap: 12px; padding: 12px 16px; font-size: 13px; }
-  .public-theme .footer-bottom { gap: 12px; padding-bottom: 24px; }
+  .public-theme .footer-support .button { justify-content: space-between; width: 100%; min-width: 0; gap: 12px; padding: 12px 16px; font-size: 13px; }
+  .public-theme .footer-bottom { align-items: flex-start; gap: 12px; padding-bottom: 24px; }
   .public-theme .footer-utility { gap: 8px 20px; font-size: 13px; }
 }
 @media(max-width:380px) {

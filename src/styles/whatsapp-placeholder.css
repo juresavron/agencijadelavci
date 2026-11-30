@@ -38,3 +38,9 @@
   }
   .public-theme:has(.whatsapp-placeholder) .simple-footer { padding-bottom: 72px; }
 }
+
+@media (max-width: 480px) {
+  .whatsapp-placeholder { width: 56px; height: 56px; min-height: 56px; padding: 0; gap: 0; }
+  .whatsapp-placeholder-label { display: none; }
+  .whatsapp-placeholder-status { position: absolute; right: -4px; bottom: -5px; padding: 2px 5px; border: 1px solid #dbe3d8; font-size: 10px; }
+}

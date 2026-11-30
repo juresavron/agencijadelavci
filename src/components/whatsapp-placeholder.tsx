@@ -7,7 +7,7 @@ export function WhatsAppPlaceholder({ market }: { market: MarketKey }) {
   const label = `WhatsApp — ${ui[market].soon}`;
   return <button className="whatsapp-placeholder" type="button" disabled aria-label={label} title={label}>
     <MessageCircle size={23} strokeWidth={1.7} aria-hidden="true" />
-    <span>WhatsApp</span>
+    <span className="whatsapp-placeholder-label">WhatsApp</span>
     <span className="whatsapp-placeholder-status">{ui[market].soon}</span>
   </button>;
 }
