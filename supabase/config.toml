@@ -1,0 +1,25 @@
+project_id = "agencija-delavci"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+enable_signup = false
+minimum_password_length = 16
+
+[auth.email]
+enable_signup = false
+enable_confirmations = true
+
+[auth.rate_limit]
+sign_in_sign_ups = 10
