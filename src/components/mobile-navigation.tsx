@@ -17,7 +17,7 @@ export function MobileNavigation({ id, label, navigationLabel, links, contact }:
   useEffect(() => {
     const details = detailsRef.current;
     if (!details) return;
-    const desktop = window.matchMedia("(min-width: 641px)");
+    const desktop = window.matchMedia("(min-width: 761px)");
 
     function close(restoreFocus = false) {
       if (!details?.open) return;

@@ -1,12 +1,12 @@
 import Link from "./site-link";
-import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
-import { blogCopy, blogPosts, blogPostPath, getBlogImageSize, type BlogPost } from "@/lib/blog";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import { blogCopy, blogPosts, getBlogImageSize, type BlogPost } from "@/lib/blog";
 import { getBlogSources } from "@/lib/blog-sources";
 import type { MarketKey } from "@/lib/markets";
 import { Header } from "./header";
 import { SiteFooter } from "./site-footer";
 import { MotionSurface } from "./motion-surface";
-import { BlogContact, BlogMeta } from "./blog-shared";
+import { BlogContact, BlogMeta, BlogPreviewCard } from "./blog-shared";
 import { ArticleContents } from "./article-contents";
 
 export function BlogArticle({ market, post }: { market: MarketKey; post: BlogPost }) {
@@ -30,7 +30,7 @@ export function BlogArticle({ market, post }: { market: MarketKey; post: BlogPos
       </div>
       <section className="article-related section shell" aria-labelledby="article-related-title"><div className="section-heading" data-motion="rise"><h2 id="article-related-title">{copy.relatedArticles}</h2></div><div className="blog-preview-grid">{post.related.map((key, index) => {
         const related = blogPosts[market][key];
-        return <Link className="blog-preview-item" key={key} href={blogPostPath(market, key)} aria-label={related.title} data-motion="rise" data-motion-order={index}><span className="blog-category">{related.category}</span><h3>{related.title}</h3><div className="blog-preview-meta"><BlogMeta market={market} post={related} /><ArrowUpRight size={18} aria-hidden="true" /></div></Link>;
+        return <BlogPreviewCard market={market} post={related} index={index} key={key} />;
       })}</div></section>
       <BlogContact market={market} href={enquiry} />
     </main></MotionSurface>

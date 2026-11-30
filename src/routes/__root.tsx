@@ -4,6 +4,7 @@ import { createRootRouteWithContext, HeadContent, notFound, Outlet, Scripts, use
 import { resolveCurrentRequest, type TenantRequestContext } from "@/tenants/current";
 import { PublicNotFound } from "@/components/public-not-found";
 import "@/styles/globals.css";
+import "@/styles/public-polish.css";
 
 export interface AppRouterContext extends Partial<TenantRequestContext> { queryClient: QueryClient }
 
@@ -27,7 +28,7 @@ function RootShell({ children }: { children: ReactNode }) {
   const context = Route.useRouteContext();
   const path = useRouterState({ select: (state) => state.location.pathname });
   return <html lang={path.startsWith("/admin") ? "en" : context.tenant?.locale.lang ?? "bs-BA"} data-scroll-behavior="smooth">
-    <head><HeadContent /></head><body>{children}<Scripts /></body>
+    <head><HeadContent /></head><body className={path.startsWith("/admin") ? undefined : "public-theme"}>{children}<Scripts /></body>
   </html>;
 }
 
