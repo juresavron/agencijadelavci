@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dobar-korak",
+  "main": "src/server.ts",
+  "compatibility_date": "2025-09-24",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  // Add only verified, owned custom domains before deploying. A shared preview
+  // hostname must also be explicitly included in VITE_PREVIEW_HOSTS at build time.
+  "routes": []
+}
