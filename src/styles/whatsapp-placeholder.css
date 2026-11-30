@@ -7,9 +7,9 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 54px;
+  min-height: 56px;
   max-width: calc(100vw - 32px);
-  padding: 12px 18px;
+  padding: 5px 5px 5px 16px;
   border: 1px solid #dbe3d8;
   border-radius: 999px;
   background: #fff;
@@ -17,7 +17,6 @@
   box-shadow: 0 8px 28px #183e3014;
   font: 450 14px/1.4 var(--sans);
   opacity: 1;
-  cursor: not-allowed;
 }
 .whatsapp-placeholder > svg { flex-shrink: 0; color: #285b48; }
 .whatsapp-placeholder-status {
@@ -28,19 +27,43 @@
   font-size: 11px;
   line-height: 1.4;
 }
+.whatsapp-placeholder-dismiss {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #285b48;
+  cursor: pointer;
+  opacity: 1;
+  transition: background .18s ease;
+}
+.whatsapp-placeholder-dismiss:focus-visible { background: #eef3eb; }
+.whatsapp-placeholder-dismiss:disabled { cursor: default; }
+@media (hover: hover) {
+  .whatsapp-placeholder-dismiss:hover:not(:disabled) { background: #eef3eb; }
+}
 @media (max-width: 760px) {
   .whatsapp-placeholder {
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
-    min-height: 52px;
+    position: static;
+    z-index: auto;
+    display: flex;
+    width: fit-content;
+    max-width: calc(100% - 48px);
+    min-height: 44px;
+    margin: 16px auto calc(16px + env(safe-area-inset-bottom));
     gap: 8px;
-    padding: 12px 14px;
+    padding: 10px 14px;
+    box-shadow: none;
+    font-size: 13px;
   }
-  .public-theme:has(.whatsapp-placeholder) .simple-footer { padding-bottom: 72px; }
-}
-
-@media (max-width: 480px) {
-  .whatsapp-placeholder { width: 56px; height: 56px; min-height: 56px; padding: 0; gap: 0; }
-  .whatsapp-placeholder-label { display: none; }
-  .whatsapp-placeholder-status { position: absolute; right: -4px; bottom: -5px; padding: 2px 5px; border: 1px solid #dbe3d8; font-size: 10px; }
+  .whatsapp-placeholder > svg { width: 20px; height: 20px; }
+  .whatsapp-placeholder-dismiss { display: none; }
 }

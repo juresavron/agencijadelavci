@@ -43,7 +43,9 @@ The worker homepage contains one quiet employer footer link. Employer actions us
 
 ## Enquiries and launch configuration
 
-WhatsApp and business email remain deliberately unconfigured placeholders. A visitor prepares and reviews a message locally, then opens a configured WhatsApp conversation or email draft and confirms sending in that app. No message is sent automatically. Public form entries are not stored in a lead database, browser storage or analytics.
+WhatsApp and business email remain deliberately unconfigured placeholders. A visitor prepares and reviews a message locally, then copies it or opens a configured WhatsApp conversation or email draft and confirms sending in that app. Copying requires an explicit click; if clipboard access is unavailable, the review text is selected for manual copying. No message is sent automatically. Public form entries are not stored in a lead database, browser storage or analytics.
+
+Enquiry guidance follows the selected topic, and validation messages use the market's language with field-level descriptions and focus on the first problem. Phone enquiry pages use one content gutter and replace the form heading with the review heading after preparation. Unavailable contact channels appear as a single notice rather than disabled buttons. The general WhatsApp status is omitted on enquiry pages; elsewhere it sits below content on phones, and its desktop notice can be dismissed for the current page session without saving a preference.
 
 The business identity, public contacts and complete privacy details must reflect the actual operator before public launch. Service copy explains practical guidance; it does not promise job placement, permit approval or a fixed processing deadline. Unconfigured or preview tenants remain non-indexable.
 
@@ -63,6 +65,8 @@ A real Supabase project, administrator account, Cloudflare deployment and custom
 
 - [Desktop homepage](docs/previews/home-desktop.png)
 - [Mobile homepage](docs/previews/home-mobile.png)
+- [Mobile enquiry](docs/previews/enquiry-mobile.png)
+- [Mobile review](docs/previews/review-mobile.png)
 - [Mobile article](docs/previews/article-mobile.png)
 
 ## Design and content references

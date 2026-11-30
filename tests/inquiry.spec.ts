@@ -82,7 +82,7 @@ test("a focused review stays below the sticky header on narrow phones and short 
     await page.getByRole("button", { name: markets[market].contact.form.submit, exact: true }).click();
     const review = page.locator(".inquiry-review");
     await expect(review).toBeFocused();
-    await expect(review.getByRole("heading", { level: 3 })).toBeInViewport();
+    await expect(review.getByRole("heading", { level: 1 })).toBeInViewport();
     await expect.poll(() => review.evaluate((element) => element.getBoundingClientRect().top - (document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0))).toBeGreaterThanOrEqual(-1);
   }
 });
