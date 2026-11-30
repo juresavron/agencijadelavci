@@ -1,5 +1,5 @@
 import Link from "./site-link";
-import { ArrowUpRight, BriefcaseBusiness, Check, FileText, Plus } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Check, FileText, MessageCircle, Compass, Plus } from "lucide-react";
 import { markets, type MarketKey } from "@/lib/markets";
 import { designCopy, traditionalCopy } from "@/lib/design-copy";
 import { Header } from "./header";
@@ -18,6 +18,7 @@ export function LandingPage({ market }: { market: MarketKey }) {
   const traditional = traditionalCopy[market];
   const faq = questions[market];
   const services = serviceCopy[market];
+  const reassuranceIcons = [MessageCircle, FileText, Compass];
 
   return <>
     <a className="skip-link" href="#sadrzaj">{market === "si" ? "Preskoči na vsebino" : "Preskoči na sadržaj"}</a>
@@ -32,18 +33,38 @@ export function LandingPage({ market }: { market: MarketKey }) {
           <div className="hero-overlay" aria-hidden="true" />
           <div className="hero shell">
             <div className="hero-copy">
+              <p className="hero-eyebrow" data-motion="hero">{copy.hero.eyebrow}</p>
               <h1 id="hero-title" data-motion="hero" data-motion-order="0">{copy.hero.title}<br /><span>{copy.hero.titleAccent}</span></h1>
               <p className="hero-description" data-motion="hero" data-motion-order="1">{copy.hero.description}</p>
               <div className="hero-actions" data-motion="hero" data-motion-order="2">
-                <Link className="button button-dark hero-primary" href={`/${market}/upit`}>{copy.hero.primaryCta}</Link>
+                <Link className="button button-dark hero-primary" href={`/${market}/upit`}>{copy.hero.primaryCta}<ArrowUpRight size={18} aria-hidden="true" /></Link>
                 <InquiryLink market={market} topic="permit" className="button button-white hero-secondary" showArrow={false}>{traditional.heroPermitCta}</InquiryLink>
               </div>
+              <p className="hero-note"><Check size={16} aria-hidden="true" />{copy.hero.note}</p>
             </div>
           </div>
         </section>
 
+        <div className="reassurance-strip shell">
+          {traditional.reassurance3.map((item, index) => {
+            const Icon = reassuranceIcons[index];
+            return <div className="reassurance-item" key={item.title}><span className="reassurance-icon"><Icon size={21} strokeWidth={1.6} aria-hidden="true" /></span><div><h2>{item.title}</h2><p>{item.description}</p></div></div>;
+          })}
+        </div>
+
+        <section id="situacije" className="situation-section section shell" aria-labelledby="situations-title">
+          <div className="section-heading editorial-heading" data-motion="rise"><div><p className="eyebrow">{copy.situation.label}</p><h2 id="situations-title">{copy.situation.title}</h2></div><p>{traditional.supportDescription}</p></div>
+          <div className="situation-grid" data-motion="cards">
+            {copy.situation.items.map((item, index) => <InquiryLink market={market} topic={item.value} ariaLabel={item.cta} className="choice-card" showArrow={false} key={item.value}>
+              <img className="choice-photo" src={index === 0 ? "/images/workshop-support.webp" : "/images/document-support.webp"} alt="" width={1120} height={1680} loading="lazy" />
+              <span className="choice-tag">{index === 0 ? <BriefcaseBusiness size={13} /> : <FileText size={13} />}{index === 0 ? traditional.menuWork : traditional.menuPermit}</span>
+              <div className="choice-copy"><h3>{item.title}</h3><p>{item.description}</p><span className="choice-action">{item.cta}<ArrowUpRight size={18} aria-hidden="true" /></span></div>
+            </InquiryLink>)}
+          </div>
+        </section>
+
         <section id="koraci" className="process-section section shell" aria-labelledby="process-title">
-          <div className="section-heading centered" data-motion="rise"><p className="eyebrow">{copy.pathway.label}</p><h2 id="process-title">{copy.pathway.title}</h2></div>
+          <div className="section-heading editorial-heading" data-motion="rise"><div><p className="eyebrow">{copy.pathway.label}</p><h2 id="process-title">{copy.pathway.title}</h2></div><p>{copy.pathway.description}</p></div>
           <div className="process-journey">
             <ProcessIllustration market={market} />
             <div className="process-notes">
@@ -51,18 +72,6 @@ export function LandingPage({ market }: { market: MarketKey }) {
                 <span className="process-index" aria-hidden="true">0{index + 1}</span><h3 id={`process-step-${index}`}>{item.title}</h3><p>{item.description}</p>
               </article>)}
             </div>
-          </div>
-        </section>
-
-        <section id="situacije" className="situation-section section shell" aria-labelledby="situations-title">
-          <div className="section-heading centered" data-motion="rise"><p className="eyebrow">{copy.situation.label}</p><h2 id="situations-title">{copy.situation.title}</h2></div>
-          <div className="situation-grid" data-motion="cards">
-            {copy.situation.items.map((item, index) => <InquiryLink market={market} topic={item.value} ariaLabel={item.cta} className="choice-card" key={item.value}>
-              <img className="choice-photo" src={index === 0 ? "/images/workshop-support.webp" : "/images/document-support.webp"} alt="" width={1120} height={1680} loading="lazy" />
-              <div className="choice-shade" aria-hidden="true" />
-              <span className="choice-tag">{index === 0 ? <BriefcaseBusiness size={13} /> : <FileText size={13} />}{index === 0 ? traditional.menuWork : traditional.menuPermit}</span>
-              <div className="choice-copy"><h3>{item.title}</h3><p>{item.description}</p></div>
-            </InquiryLink>)}
           </div>
         </section>
 
