@@ -21,9 +21,14 @@ async function inspectSizing(page: Page, label: string) {
     const blocks = Array.from(document.querySelectorAll<HTMLElement>("h1, h2, h3, .hero-description, .choice-copy, .process-step, .journey-node, .service-visual-panel, .blog-preview-copy, .article-content, .article-toc, .audience-panel, .inquiry-card, .footer-grid, .whatsapp-placeholder-status")).filter(visible).map(measure);
     const heroWidths = Array.from(document.querySelectorAll<HTMLElement>(".hero-actions .button")).filter(visible).map(element => element.getBoundingClientRect().width);
     const fields = Array.from(document.querySelectorAll<HTMLElement>(".form-grid input, .form-grid select")).filter(visible).map(element => ({ height: element.getBoundingClientRect().height, font: parseFloat(getComputedStyle(element).fontSize) }));
+    const footerButton = document.querySelector(".footer-support .button");
+    const footerLabel = footerButton && Array.from(footerButton.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+    const footerRange = document.createRange();
+    if (footerLabel) footerRange.selectNodeContents(footerLabel);
+    const footerLines = footerLabel ? footerRange.getClientRects().length : undefined;
     const formWidth = document.querySelector(".form-grid")?.getBoundingClientRect().width;
     const submit = document.querySelector<HTMLElement>(".form-submit");
-    return { content: document.documentElement.scrollWidth, viewport: innerWidth, controls, blocks, heroWidths, fields, formWidth, submitWidth: submit && visible(submit) ? submit.getBoundingClientRect().width : undefined, brokenImages: Array.from(document.images).filter(image => image.complete && image.naturalWidth === 0).map(image => image.getAttribute("src")) };
+    return { content: document.documentElement.scrollWidth, viewport: innerWidth, controls, blocks, heroWidths, fields, footerLines, formWidth, submitWidth: submit && visible(submit) ? submit.getBoundingClientRect().width : undefined, brokenImages: Array.from(document.images).filter(image => image.complete && image.naturalWidth === 0).map(image => image.getAttribute("src")) };
   });
   expect(geometry.content, `${label} page overflow`).toBeLessThanOrEqual(geometry.viewport);
   expect(geometry.brokenImages, `${label} images`).toEqual([]);
@@ -38,6 +43,7 @@ async function inspectSizing(page: Page, label: string) {
     expect(block.left, `${label}: ${block.kind} left edge`).toBeGreaterThanOrEqual(-.5);
     expect(block.right, `${label}: ${block.kind} right edge`).toBeLessThanOrEqual(geometry.viewport + .5);
   }
+  if (geometry.viewport <= 480 && geometry.footerLines !== undefined) expect(geometry.footerLines, `${label} footer CTA line wrapping`).toBe(1);
   if (geometry.heroWidths.length === 2) expect(Math.abs(geometry.heroWidths[0] - geometry.heroWidths[1]), `${label} paired hero widths`).toBeLessThanOrEqual(1);
   for (const field of geometry.fields) {
     expect(field.height, `${label} field height`).toBeGreaterThanOrEqual(51.5);

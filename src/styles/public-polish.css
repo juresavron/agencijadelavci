@@ -372,9 +372,14 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
   .public-theme .footer-intro > p { max-width: 48ch; margin-block: 20px 16px; }
   .public-theme .footer-links a { font-size: 14px; }
   .public-theme .footer-support p { font-size: 14px; }
-  .public-theme .footer-support .button { justify-content: space-between; width: 100%; min-width: 0; gap: 12px; padding: 12px 16px; font-size: 13px; }
+  .public-theme .footer-support .button { justify-content: space-between; width: 100%; min-width: 0; gap: 12px; padding: 12px 16px; font-size: 14px; }
   .public-theme .footer-bottom { align-items: flex-start; gap: 12px; padding-bottom: 24px; }
   .public-theme .footer-utility { gap: 8px 20px; font-size: 13px; }
+}
+@media(max-width:480px) {
+  .public-theme .footer-grid { grid-template-columns: 1fr; }
+  .public-theme .footer-intro { grid-column: 1; }
+  .public-theme .footer-support .button { max-width: 400px; }
 }
 @media(max-width:380px) {
   .public-theme .header-inner { gap: 8px; }
@@ -399,8 +404,6 @@ html:has(> body.public-theme) { scroll-padding-top: 116px; }
   .public-theme .service-visual-title { font-size: 24px; }
   .public-theme .contact-banner { padding-inline: 22px; }
   .public-theme .inquiry-card { padding: 20px; }
-  .public-theme .footer-grid { grid-template-columns: 1fr; }
-  .public-theme .footer-intro { grid-column: 1; }
 }
 @media(min-width:761px) and (max-height:500px) {
   .public-theme .hero.shell { min-height: 0; padding-block: 36px; }
