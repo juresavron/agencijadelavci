@@ -2,10 +2,11 @@ import Link from "./site-link";
 import { ArrowUpRight, Clock3 } from "lucide-react";
 import { blogCopy, blogPostPath, getBlogPosts, getBlogImageSize, type BlogPost } from "@/lib/blog";
 import { markets, type MarketKey } from "@/lib/markets";
+import { formatBlogDate } from "@/lib/blog-date";
 
 export function BlogMeta({ market, post, showDate = false }: { market: MarketKey; post: BlogPost; showDate?: boolean }) {
   const copy = blogCopy[market];
-  const date = new Intl.DateTimeFormat(markets[market].locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Ljubljana" }).format(new Date(`${post.date}T12:00:00Z`));
+  const date = formatBlogDate(market, post.date);
   return <div className="blog-meta"><span><Clock3 size={14} aria-hidden="true" />{post.readMinutes} {copy.minutesLabel}</span>{showDate && <span>{copy.dateLabel} <time dateTime={post.date}>{date}</time></span>}</div>;
 }
 
