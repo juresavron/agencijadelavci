@@ -13,10 +13,10 @@ export function Brand({ market }: { market: MarketKey }) {
   </Link>;
 }
 
-export function Header({ market, current }: { market: MarketKey; current?: "blog" }) {
+export function Header({ market, current }: { market: MarketKey; current?: "blog" | "enquiry" }) {
   const copy = designCopy[market];
   const mobileCopy = mobileNavigationCopy[market];
-  return <header className="site-header">
+  return <header className={`site-header${current === "enquiry" ? " site-header-enquiry" : ""}`}>
     <div className="header-inner">
       <Brand market={market} />
       <nav className="simple-nav" aria-label="Navigacija">

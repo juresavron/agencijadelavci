@@ -6,6 +6,7 @@ import { PublicNotFound } from "@/components/public-not-found";
 import { WhatsAppPlaceholder } from "@/components/whatsapp-placeholder";
 import "@/styles/globals.css";
 import "@/styles/public-polish.css";
+import "@/styles/mobile-layout.css";
 
 export interface AppRouterContext extends Partial<TenantRequestContext> { queryClient: QueryClient }
 
@@ -35,8 +36,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient, market } = Route.useRouteContext();
-  const admin = useRouterState({ select: (state) => state.location.pathname.startsWith("/admin") });
-  return <QueryClientProvider client={queryClient}><Outlet />{!admin && market && <WhatsAppPlaceholder market={market} />}</QueryClientProvider>;
+  const showContactStatus = useRouterState({ select: (state) => !state.location.pathname.startsWith("/admin") && !state.matches.some((match) => match.routeId === "/$market/inquiry") });
+  return <QueryClientProvider client={queryClient}><Outlet />{showContactStatus && market && <WhatsAppPlaceholder market={market} />}</QueryClientProvider>;
 }
 
 function NotFoundPage() {
